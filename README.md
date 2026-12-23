@@ -1,1 +1,36 @@
-# grade1-festival-games
+# Dê Con đi hội
+
+Mười lăm trò chơi hội làng giúp học sinh lớp 1 ôn Toán và Tiếng Việt: Đấu Chằn Tinh, Đàn dê bay, Đập niêu, Câu cá, Đua thuyền, Kéo co, Ếch qua ao, Tháp bánh chưng, Lật thẻ, Rung chuông, Hứng khế, Ném còn, Đuổi chuột, Tranh bí mật, Thang và rắn.
+Trang web tĩnh, không cần cài đặt hay cơ sở dữ liệu.
+
+## Đưa lên Vercel
+
+**Kéo thả:** mở https://vercel.com/drop, kéo tệp `.zip` vào trang, đặt tên dự án rồi chọn **Deploy**.
+Mỗi lần kéo thả tạo một dự án mới với địa chỉ mới.
+
+**Dòng lệnh (giữ nguyên địa chỉ khi cập nhật):** giải nén, mở thư mục và chạy `npx vercel --prod`.
+
+## Chơi trong lớp
+
+- Chọn **Cả lớp**, rồi chọn đèn và bài. Phần lớn trò chơi cho các tổ lần lượt trả lời.
+- **Rung chuông:** cả lớp viết đáp án vào bảng con trong 20 giây. Chạm vào chuông để hiện đáp án sớm, rồi cộng điểm cho từng tổ.
+- **Thang và rắn:** trả lời đúng thì gieo xúc xắc. Đúng ngay lần đầu được gieo, phải thử lại thì đi một ô. Chọn 8 hoặc 10 câu mỗi tổ để có bàn cờ dài 30 ô.
+- **Tranh bí mật:** mỗi câu đúng được mở một ô. Cho cả lớp đoán xem tranh vẽ gì.
+- **Lật thẻ:** tìm cặp câu hỏi và đáp án. Lật sai thì đến lượt tổ khác.
+- **Kéo co:** hai đội trả lời cùng lúc trên bảng tương tác. Dùng bàn phím: đội Đỏ phím 1 2 3 4, đội Xanh phím 7 8 9 0.
+- **Đàn dê bay:** một bạn lên bảng lái Dê Con bằng tay, chuột hoặc phím mũi tên.
+- **Góc giáo viên:** tên lớp, số tổ, gọi tên ngẫu nhiên, tắt nhạc, tự soạn câu hỏi, chép đường link giao bài.
+
+Chỉ chép link giao bài sau khi đã đưa trang lên Vercel.
+
+## Giải thích đáp án
+
+Sau mỗi câu đúng, trò chơi hiện bảng **Vì sao đúng?** có hình và lời giải thích. Bấm **Bỏ qua** hoặc phím Esc để qua ngay. Trong **Góc giáo viên** có thể chọn luôn giải thích, chỉ giải thích khi đã chọn sai, hoặc tắt. Câu hỏi tự soạn có ô riêng để viết lời giải thích. Lời giải thích nằm trong `giaithich.js`.
+
+## Dữ liệu
+
+Tên học sinh, câu hỏi và số kẹo chỉ lưu trong trình duyệt của máy đang dùng, không gửi đi đâu.
+
+## Sửa nội dung
+
+Từ vựng, câu và bài toán nằm trong `data.js`. Phông chữ Andika và Baloo 2 dùng giấy phép SIL Open Font License.
