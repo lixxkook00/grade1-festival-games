@@ -107,13 +107,13 @@ function don() { if (R) { R.dead = true; R.timers.forEach(clearTimeout); R = nul
 function home() {
   don(); nhac(false);
   app.innerHTML = `${CANH.hoi()}<div class="home"><div class="top"><div><h1>Dê Con đi hội</h1><p class="sub">${baiSan ? `Bài hôm nay: ${esc(tenBai(baiSan))}` : store.lop ? `Hội làng ${esc(store.lop)}` : "Chọn một chiếc đèn để chơi"}</p></div>
-    <div class="right"><span class="keo" aria-label="${store.keo} viên kẹo">${I.keo}${store.keo}</span>${baiSan ? '<button class="btn w" id="khac">Chọn bài khác</button>' : ""}<button class="btn w" id="gv">Góc giáo viên</button></div></div>
+    <div class="right"><span class="keo" aria-label="${store.keo} viên kẹo">${I.keo}${store.keo}</span>${baiSan ? '<button class="btn w" id="khac">Chọn bài khác</button>' : ""}${baiSan ? "" : `<button class="btn w" id="tuan">Tuần ${tien().tuan}</button>`}<button class="btn w" id="gv">Góc giáo viên</button></div></div>
     <div class="giua"><div class="duoi"><p class="bong">${loiChao()}</p><button class="pet" id="pet" aria-label="Tủ mũ của Dê Con">${deFull()}</button>
       <fieldset class="mode" aria-label="Ai chơi?"><label><input type="radio" name="m" value="minh" ${store.che === "minh" ? "checked" : ""}>Một mình</label><label><input type="radio" name="m" value="lop" ${store.che === "lop" ? "checked" : ""}>Cả lớp</label></fieldset></div>
     <div class="dens">${Object.entries(TRO).map(([k, g]) => `<button class="den" data-g="${k}" style="--c:${g.c}"><span class="than">${ICON[k]()}</span><span class="ten">${g.ten}</span></button>`).join("")}</div></div></div>`;
   $$("[name=m]").forEach(r => r.onchange = () => { store.che = r.value; save(); SFX.bam(); });
-  $$(".den").forEach(b => b.onclick = () => { SFX.trong(); baiSan && !(b.dataset.g === "lat" && BAI[baiSan] && !LAT.includes(baiSan)) ? choi(b.dataset.g, baiSan) : chonBai(b.dataset.g); });
-  $("#gv").onclick = openTeacher; $("#pet").onclick = tuMu; const k = $("#khac"); if (k) k.onclick = () => { baiSan = null; home(); };
+  $$(".den").forEach(b => b.onclick = () => { SFX.trong(); baiSan && !(b.dataset.g === "lat" && !coLat(baiSan)) ? choi(b.dataset.g, baiSan) : chonBai(b.dataset.g); });
+  $("#gv").onclick = openTeacher; if ($("#tuan")) $("#tuan").onclick = () => doiTuan(home); $("#pet").onclick = tuMu; const k = $("#khac"); if (k) k.onclick = () => { baiSan = null; home(); };
   scrollTo(0, 0);
 }
 function loiChao() {
@@ -123,13 +123,41 @@ function loiChao() {
 addEventListener("pointermove", e => { const p = $(".pet .pupils"); if (!p) return; const [x, y] = giua(p), d = Math.hypot(e.clientX - x, e.clientY - y) || 1; p.style.transform = `translate(${(e.clientX - x) / d * 7}px,${(e.clientY - y) / d * 7}px)`; });
 function phu(html) {
   const d = document.createElement("div"); d.className = "phu"; d.innerHTML = `<div class="hop" role="dialog" aria-modal="true">${html}</div>`; app.append(d);
-  const x = () => d.remove(); d.onclick = e => { if (e.target === d) x(); }; $(".dong", d).onclick = x; $(".dong", d).focus({ preventScroll: true }); return d;
+  const x = () => d.remove(); d.onclick = e => { if (e.target === d) x(); }; const dg = $(".dong", d); if (dg) { dg.onclick = x; dg.focus({ preventScroll: true }); } return d;
 }
 function chonBai(g) {
-  const ke = [...KE]; if (store.cauHoi.length) ke.push(["Thầy cô soạn", ["rieng"], "s4"]);
-  if (g === "lat") ke.forEach((k, i) => ke[i] = [k[0], k[1].filter(x => !BAI[x] || LAT.includes(x)), k[2]]);
-  const d = phu(`<header><h2>${TRO[g].ten} với bài nào?</h2><button class="btn w dong">Đóng</button></header>${ke.map(([t, l, c]) => `<section class="k${c[1]}"><h3>${t}</h3><div class="bais">${l.map(i => `<button class="bai" data-b="${i}"><b>${i === "rieng" ? "?" : BAI[i].g}</b>${tenBai(i)}</button>`).join("")}</div></section>`).join("")}`);
-  $$(".bai", d).forEach(b => b.onclick = () => { SFX.trong(); choi(g, b.dataset.b); });
+  const p = tien(), nay = baiHienTai(), lat = g === "lat", ok = i => !lat || coLat(i), choiT = ["t" + p.t, idV(p.v)];
+  const nut = (i, l = "") => ok(i) ? `<button class="baisach ${l} ${nay.toan.includes(i) || nay.tv.includes(i) ? "dang" : ""}" data-b="${i}"><b>${BAI[i].so}</b><span>${BAI[i].nhanh}</span></button>` : "";
+  const nhom = (t, l, c) => { const h = l.filter(Boolean).join(""); return h ? `<h3>${t}</h3><div class="${c}">${h}</div>` : ""; }, day = (a, b, f) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i));
+  const TAB = {
+    nay: ["Tuần này", () => `<div class="tiendo"><p>${store.baiT || store.baiV ? "Lớp đang học theo bài thầy cô chọn." : `Tuần ${p.tuan} theo sách Kết nối tri thức${store.tuan ? "" : " (tính theo lịch, thầy cô chỉnh nếu lớp học nhanh hoặc chậm hơn)"}.`}</p><button class="btn w" id="doituan">Đổi tuần học</button></div>
+      ${nhom("Toán", [...nay.toan.map(i => nut(i, "to2")), `<button class="baisach to2 on" data-b="onT${p.t}"><b>★</b><span>Ôn Toán từ bài 1 đến bài ${p.t}</span></button>`], "luoiT")}
+      ${nhom("Tiếng Việt", [...nay.tv.map(i => nut(i, "to2 tv")), `<button class="baisach to2 on" data-b="onV${p.v}"><b>★</b><span>Ôn Tiếng Việt ${p.v > 83 ? "tập hai" : `từ bài 1 đến bài ${p.v}`}</span></button>`], "luoiT")}`],
+    toan: ["Toán theo sách", () => SACH_TOAN.map(([t, l]) => nhom(t, Object.keys(l).map(n => nut("t" + n, +n > p.t ? "chua" : "")), "luoiT")).join("")],
+    tv: ["Tiếng Việt theo sách", () => [["Tập một: âm và chữ", 1, 30], ["Tập một: vần", 31, 83]].map(([t, a, b]) => nhom(t, day(a, b, n => nut("v" + n, "tv " + (n > p.v ? "chua" : ""))), "luoiV")).join("") + nhom("Tập hai: theo chủ điểm", day(1, 8, n => nut("c" + n, "tv " + (83 + n > p.v ? "chua" : ""))), "luoiT")],
+    chude: ["Theo kĩ năng", () => { const ke = [...KE]; if (store.cauHoi.length) ke.unshift(["Thầy cô soạn", ["rieng"], "s4"]); return ke.map(([t, l, c]) => { const h = l.filter(ok).map(i => `<button class="bai" data-b="${i}"><b>${i === "rieng" ? "?" : BAI[i].g}</b>${tenBai(i)}</button>`).join(""); return h ? `<section class="k${c[1]}"><h3>${t}</h3><div class="bais">${h}</div></section>` : ""; }).join(""); }]
+  };
+  const d = phu(`<header><h2>${TRO[g].ten} với bài nào?</h2><button class="btn w dong">Đóng</button></header><div class="tabs" role="tablist">${Object.entries(TAB).map(([k, t]) => `<button role="tab" data-tab="${k}">${t[0]}</button>`).join("")}</div><div class="noidung" role="tabpanel"></div>`);
+  $(".hop", d).classList.add("sach");
+  const mo = k => { if (!TAB[k]) k = "nay"; store.tab = k; save(); $$("[data-tab]", d).forEach(b => b.setAttribute("aria-selected", b.dataset.tab === k)); $(".noidung", d).innerHTML = TAB[k][1](); $$("[data-b]", d).forEach(b => b.onclick = () => { SFX.trong(); choi(g, layBai(b.dataset.b) || b.dataset.b); }); const t = $("#doituan", d); if (t) t.onclick = () => { d.remove(); doiTuan(() => chonBai(g)); }; if (k === "toan" || k === "tv") $(".dang", d)?.scrollIntoView({ block: "center" }); };
+  $$("[data-tab]", d).forEach(b => b.onclick = () => { SFX.bam(); mo(b.dataset.tab); }); mo(store.tab);
+}
+// chọn tuần học, hoặc chọn đúng bài lớp đang học
+function doiTuan(xong) {
+  const d = phu(""), h = $(".hop", d) || d, luu = () => { save(); ve(); };
+  const ve = () => {
+    const p = tien(), n = baiHienTai(), ten = l => l.map(i => `<li>${BAI[i].ten}</li>`).join("");
+    h.innerHTML = `<header><h2>Lớp đang học đến đâu?</h2><button class="btn w dong">Xong</button></header>
+      <div class="buoc"><button class="btn" id="lui" aria-label="Lùi một tuần" ${p.tuan < 2 ? "disabled" : ""}>−</button><strong aria-live="polite">Tuần ${p.tuan}</strong><button class="btn" id="tien" aria-label="Tiến một tuần" ${p.tuan > 34 ? "disabled" : ""}>+</button><button class="btn w" id="lich" ${store.tuan || store.baiT || store.baiV ? "" : "disabled"}>Tính theo lịch</button></div>
+      <ul class="dsbai">${ten(n.toan)}${ten(n.tv)}</ul>
+      <h3>Lớp học nhanh hoặc chậm hơn?</h3><div class="hai2"><label>Toán đang học<select id="sT"><option value="0">Theo tuần</option>${Object.keys(TEN_T).map(k => `<option value="${k}" ${+k === store.baiT ? "selected" : ""}>Bài ${k}: ${TEN_T[k]}</option>`).join("")}</select></label>
+      <label>Tiếng Việt đang học<select id="sV"><option value="0">Theo tuần</option>${Array.from({ length: 91 }, (_, i) => i + 1).map(k => `<option value="${k}" ${k === store.baiV ? "selected" : ""}>${k > 83 ? "Tập hai: " : `Bài ${k}: `}${BAI[idV(k)].nhanh}</option>`).join("")}</select></label></div>
+      <p class="nho">Trò chơi chỉ dùng chữ, vần và phép tính các con đã học tới bài này.</p>`;
+    $(".dong", h).onclick = () => { d.remove(); xong(); }; const dat = w => { store.tuan = Math.max(1, Math.min(35, w)); store.baiT = store.baiV = 0; SFX.bam(); luu(); };
+    $("#lui", h).onclick = () => dat(p.tuan - 1); $("#tien", h).onclick = () => dat(p.tuan + 1); $("#lich", h).onclick = () => { store.tuan = store.baiT = store.baiV = 0; luu(); };
+    $("#sT", h).onchange = e => { store.baiT = +e.target.value; luu(); }; $("#sV", h).onchange = e => { store.baiV = +e.target.value; luu(); };
+  };
+  d.onclick = e => { if (e.target === d) { d.remove(); xong(); } }; ve();
 }
 function tuMu() {
   SFX.keo();
@@ -372,7 +400,7 @@ const LAT = ["dem", "hinh", "cong10", "chuc", "cong100", "gio", "amdau", "dautha
 function latThe(bai, lop) {
   const nT = lop ? store.soTo : 1; R = { g: "lat", bai, lop, nT, rieng: true, luot: 0, i: 0, lan: 0, timers: [], log: [], keo: 0, diem: Array(nT).fill(0), lock: true, called: [] };
   const cap = [], a = new Set(), v = new Set(), rieng = !BAI[bai], src = rieng ? taoBo(bai, 60) : null;
-  for (let k = 0; k < 600 && cap.length < 6; k++) { const q = rieng ? src[k] : BAI[bai].tao(); if (!q) break; const mat1 = q.visual || (rieng ? esc(q.ask) : ""), d = String(q.raw[q.answer]); if (!mat1 || a.has(d) || v.has(mat1)) continue; a.add(d); v.add(mat1); cap.push([mat1, q.options[q.answer], q]); }
+  for (let k = 0; k < 600 && cap.length < 6; k++) { const q = rieng ? src[k] : BAI[bai].tao(); if (!q) break; if (q.kl) continue; const mat1 = q.visual || (rieng ? esc(q.ask) : ""), d = String(q.raw[q.answer]); if (!mat1 || a.has(d) || v.has(mat1)) continue; a.add(d); v.add(mat1); cap.push([mat1, q.options[q.answer], q]); }
   const the = shuffle(cap.flatMap((c, k) => [[k, c[0], 0], [k, c[1], 1]])), dung = W < H, cot = dung ? 3 : the.length > 8 ? 4 : Math.ceil(the.length / 2), hang = Math.ceil(the.length / cot);
   app.innerHTML = `<div class="game g-lat">${CANH.chieu()}${hudHTML()}<div class="luoi" style="grid-template-columns:repeat(${cot},1fr);grid-template-rows:repeat(${hang},minmax(0,1fr))">${the.map(([k, h, d], i) => `<button class="the" data-i="${i}" aria-label="Thẻ ${i + 1}"><span class="lung">${deDau("")}</span><span class="matthe ${d ? "da" : ""}"><span class="nhan">${h}</span></span></button>`).join("")}</div></div>`;
   size(); gan(); $(".say").hidden = true; bangTo(); const els = $$(".the"); $$(".matthe").forEach(m => vua([m], .84, .78)); let mo = [], con = cap.length;
@@ -480,7 +508,7 @@ function ketThuc() {
 /* ---------- Mở trang ---------- */
 function route() {
   const [k, v] = location.hash.slice(1).split("="); baiSan = null;
-  if (k === "choi" && Object.hasOwn(BAI, v || "")) baiSan = v;
+  if (k === "choi") baiSan = layBai(v || "");
   if (k === "bai" && v) { try { giao = sach(dec(v)); if (giao.length) baiSan = "giao"; } catch { /* link hỏng */ } }
   if (baiSan) store.che = "minh";
   home();

@@ -23,6 +23,19 @@ Mỗi lần kéo thả tạo một dự án mới với địa chỉ mới.
 
 Chỉ chép link giao bài sau khi đã đưa trang lên Vercel.
 
+## Bài theo sách giáo khoa
+
+Bài học theo bộ **Kết nối tri thức với cuộc sống**, bộ sách dùng chung toàn quốc từ năm học 2026–2027:
+
+- **Toán 1:** đủ 41 bài.
+- **Tiếng Việt 1, tập một:** đủ 83 bài (âm, vần, ôn tập). Từ trong mỗi bài chỉ dùng chữ, vần và dấu thanh đã học.
+- **Tiếng Việt 1, tập hai:** 8 chủ điểm, có đoạn đọc hiểu ngắn, xếp câu và chính tả. Đoạn đọc do trò chơi tự soạn, không chép từ sách.
+
+Trò chơi tự ước tính tuần học từ ngày khai giảng 5/9. Bấm nút **Tuần** ở trang chủ để chỉnh tuần, hoặc chọn đúng bài lớp đang học.
+Khi giao bài, link **Ôn Toán đến bài…** giữ nguyên mức học đó trên máy của học sinh.
+
+Danh sách bài, từ và đoạn đọc nằm trong `sach-data.js`. Cách tạo câu hỏi nằm trong `sach.js`.
+
 ## Giải thích đáp án
 
 Sau mỗi câu đúng, trò chơi hiện bảng **Vì sao đúng?** có hình và lời giải thích. Bấm **Bỏ qua** hoặc phím Esc để qua ngay. Trong **Góc giáo viên** có thể chọn luôn giải thích, chỉ giải thích khi đã chọn sai, hoặc tắt. Câu hỏi tự soạn có ô riêng để viết lời giải thích. Lời giải thích nằm trong `giaithich.js`.

@@ -33,7 +33,7 @@ function openTeacher() {
   const ds = () => {
     $("#ds").innerHTML = store.cauHoi.map((c, i) => `<li>${esc(c.q)} <b>${esc(c.d)}</b> <button class="link" data-x="${i}" aria-label="Xoá câu ${i + 1}">Xoá</button></li>`).join("");
     $$("[data-x]").forEach(b => b.onclick = () => { store.cauHoi.splice(+b.dataset.x, 1); save(); ds(); });
-    $("#gb").innerHTML = (store.cauHoi.length ? '<option value="rieng">Câu hỏi của lớp</option>' : "") + KE.map(([t, l]) => `<optgroup label="${t}">${l.map(i => `<option value="${i}">${BAI[i].ten}</option>`).join("")}</optgroup>`).join("");
+    { const p = tien(), o = (l, f) => l.map(i => `<option value="${i}">${f ? f(i) : BAI[i].ten}</option>`).join(""), n = baiHienTai(), on = [layBai("onT" + p.t), layBai("onV" + p.v)]; $("#gb").innerHTML = (store.cauHoi.length ? '<option value="rieng">Câu hỏi của lớp</option>' : "") + `<optgroup label="Tuần này">${o([...n.toan, ...n.tv, ...on])}</optgroup><optgroup label="Toán theo sách">${o(Object.keys(TEN_T).map(k => "t" + k))}</optgroup><optgroup label="Tiếng Việt theo sách">${o([...Array(83).keys()].map(k => "v" + (k + 1)).concat([1, 2, 3, 4, 5, 6, 7, 8].map(k => "c" + k)))}</optgroup>` + KE.map(([t, l]) => `<optgroup label="Kĩ năng: ${t}">${o(l)}</optgroup>`).join(""); }
   };
   ds();
   $("#lop").oninput = e => { store.lop = e.target.value.trim(); save(); };

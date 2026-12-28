@@ -2,11 +2,11 @@
    Mỗi hàm trả về { tua: dòng tiêu đề, ve: hình minh hoạ, loi: [các câu giải thích] } */
 const boDau = t => [...t.normalize("NFD")].filter(c => !reDau.test(c)).join("").normalize("NFC");
 const hoa1 = s => s[0].toUpperCase() + s.slice(1);
-const TEN_AM = { b: "bờ", c: "cờ", ch: "chờ", d: "dờ", "đ": "đờ", g: "gờ", gh: "gờ", h: "hờ", k: "ca", kh: "khờ", l: "lờ", m: "mờ", n: "nờ", ng: "ngờ", ngh: "ngờ", nh: "nhờ", p: "pờ", ph: "phờ", qu: "quờ", r: "rờ", s: "sờ", t: "tờ", th: "thờ", tr: "trờ", v: "vờ", x: "xờ" };
+const TEN_AM = { b: "bờ", c: "cờ", ch: "chờ", d: "dờ", "đ": "đờ", g: "gờ", gh: "gờ", gi: "gi", h: "hờ", k: "ca", kh: "khờ", l: "lờ", m: "mờ", n: "nờ", ng: "ngờ", ngh: "ngờ", nh: "nhờ", p: "pờ", ph: "phờ", qu: "quờ", r: "rờ", s: "sờ", t: "tờ", th: "thờ", tr: "trờ", v: "vờ", x: "xờ" };
 const cham = (n, lop, tu = 0, chu = true) => Array.from({ length: n }, (_, i) => `<i class="ch ${lop}" style="--d:${tu + i}">${chu ? tu + i + 1 : ""}</i>`).join("");
 // đánh vần: cờ – a – ca – sắc – cá
 function danhVan(w) {
-  const am = w.am || "", goc = boDau(w.tieng), van = goc.slice(am.length), dau = tenDau(w.tieng), co = dau !== "ngang", b = [];
+  const am = w.am || "", goc = boDau(w.tieng), van = (am === "qu" && /^quy./.test(goc) ? "u" : "") + goc.slice(am.length), dau = tenDau(w.tieng), co = dau !== "ngang", b = [];
   if (am) b.push(TEN_AM[am] || am, van, goc); else b.push(goc);
   if (co) b.push(dau, w.tieng);
   return { am, van, goc, dau, co, doc: b.join(" – ") };

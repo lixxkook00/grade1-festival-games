@@ -9,7 +9,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const app = $("#app");
 
 const KEY = "rong-con-di-hoi"; // giữ tên cũ để không mất dữ liệu đã lưu trên máy
-const store = Object.assign({ lop: "", ten: [], soTo: 2, cauMoiTo: 5, che: "minh", amThanh: true, tuDoc: true, cauHoi: [], keo: 0, mu: "", nhac: true, giai: "luon" }, (() => {
+const store = Object.assign({ lop: "", ten: [], soTo: 2, cauMoiTo: 5, che: "minh", amThanh: true, tuDoc: true, cauHoi: [], keo: 0, mu: "", nhac: true, giai: "luon", tuan: 0, baiT: 0, baiV: 0, tab: "nay" }, (() => {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
 })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* trình duyệt chặn lưu */ } };
@@ -128,31 +128,31 @@ const BAI = {
   } },
 
   amdau: { ten: "Âm đầu", g: "c · ch", tao() {
-    const w = pick(TU_VUNG.filter(x => x.am)), nhom = NHOM_AM.filter(n => n.includes(w.am)).flat();
-    const sai = shuffle(["b", "c", "ch", "d", "g", "h", "kh", "l", "m", "n", "ng", "nh", "ph", "r", "s", "t", "th", "tr", "v", "x"].filter(x => x !== w.am && !nhom.includes(x)));
+    const w = pick(tuCoHinh().filter(x => x.am)), nhom = NHOM_AM.filter(n => n.includes(w.am)).flat();
+    const sai = shuffle(["b", "c", "ch", "d", "g", "h", "kh", "l", "m", "n", "ng", "nh", "ph", "r", "s", "t", "th", "tr", "v", "x"].filter(x => x !== w.am && !nhom.includes(x))), daHoc = sai.filter(x => BAI_AM[x] <= tien().v); if (daHoc.length > 2) sai.splice(0, sai.length, ...daHoc);
     return { key: w.tu, ask: "Âm đầu nào còn thiếu?", say: w.tu, visual: `<span class="emo">${w.hinh}</span> <span class="word"><span class="blank"></span>${w.tieng.slice(w.am.length)}</span>`, fill: w.am, ...opt(w.am, sai.slice(0, 3)), hint: `Con nói to tên của hình: ${w.tu.split(" ").length > 1 && !w.tu.startsWith(w.tieng) ? w.tu.split(" ")[0] + "…" : "…"} Con nghe thấy âm gì ở đầu?`, done: `${w.am}, ${w.tieng}`, gt: () => GT.amDau(w), text: `Âm đầu của “${w.tieng}”` };
   } },
   dauthanh: { ten: "Dấu thanh", g: "à á ả ạ", tao() {
-    const t = pick(TIENG_CO_DAU), w = TU_VUNG.find(x => x.tieng === t), d = tenDau(w.tieng);
+    const t = pick(locHoc(TIENG_CO_DAU)), w = TU_VUNG.find(x => x.tieng === t), d = tenDau(w.tieng);
     const sai = shuffle(Object.keys(DAU).filter(x => x !== d)).slice(0, 3).map(x => doiDau(w.tieng, x));
     return { key: w.tieng, ask: "Tiếng nào viết đúng dấu thanh?", say: w.tu, visual: `<span class="emo">${w.hinh}</span>`, ...opt(w.tieng, sai), hint: "Con đọc to từng bảng rồi nhìn lại hình nhé.", done: `${w.tu}, dấu ${d}`, gt: () => GT.dauThanh(w), text: `Dấu thanh của “${w.tieng}”` };
   } },
   van: { ten: "Tìm vần", g: "eo ao", tao() {
-    const w = pick(TU_VUNG.filter(x => x.van));
+    const w = pick(locHoc(TU_VUNG.filter(x => x.van), x => x.tu));
     return { key: w.tieng, ask: `Tiếng “${w.tieng}” có vần gì?`, visual: `<span class="emo">${w.hinh}</span> <span class="word">${w.tieng}</span>`, ...opt(w.van, VAN_GAN_GIONG[w.van]), hint: w.am ? `Con bỏ âm đầu “${w.am}” và dấu thanh, phần còn lại là vần.` : "Tiếng này không có âm đầu. Con bỏ dấu thanh, phần còn lại là vần.", done: `Tiếng “${w.tieng}” có vần ${w.van}.`, gt: () => GT.van(w) };
   } },
   doctu: { ten: "Đọc từ", g: "🐈 mèo", tao() {
-    const w = pick(TU_VUNG), sai = shuffle(TU_VUNG.filter(x => x !== w)).slice(0, 3);
+    const kho = shuffle(tuCoHinh()), w = kho[0], sai = kho.filter((x, i) => i && x.hinh !== w.hinh && !ganHinh(x.tu, w.tu) && kho.findIndex(y => y.hinh === x.hinh) === i).slice(0, 3);
     if (Math.random() < .5) return { key: "a" + w.tu, ask: "Từ nào đúng với hình?", visual: `<span class="emo">${w.hinh}</span>`, ...opt(w.tu, sai.map(x => x.tu)), hint: "Con đánh vần từng bảng nhé.", done: w.tu, gt: () => GT.docTu(w), text: `Đọc từ “${w.tu}”` };
     return { key: "b" + w.tu, ask: "Đọc từ rồi chọn hình đúng", visual: `<span class="word">${w.tu}</span>`, ...opt(w.hinh, sai.map(x => x.hinh)), hint: "Con đánh vần từng tiếng, rồi đọc trơn cả từ.", done: w.tu, gt: () => GT.docTu(w), text: `Đọc từ “${w.tu}”` };
   } },
   chinhta: { ten: "Chính tả", g: "ng ngh", tao() {
-    const [t, r, s] = pick(CHINH_TA);
+    const [t, r, s] = pick(locHoc(CHINH_TA, x => x[0].replace("_", x[1])));
     const o = [r, s].sort((a, b) => a.length - b.length || a.localeCompare(b));
     return { key: t, ask: `Điền ${o[0]} hay ${o[1]}?`, say: t.replace("_", r), visual: `<span class="word">${t.replace("_", '<span class="blank"></span>')}</span>`, fill: r, options: o, raw: o, answer: o.indexOf(r), hint: GOI_Y_K[o[0]], done: t.replace("_", r), gt: () => GT.chinhTa(t, r), text: `Chính tả “${t.replace("_", r)}”` };
   } },
   xepcau: { ten: "Xếp câu", g: "Bé đi…", tao() {
-    const p = pick(CAU).split("|"), k = rnd(0, p.length - 2), truoc = p.slice(0, k).join(" ");
+    const p = pick(locHoc([...CAU, ...CAU_SACH])).split("|"), k = rnd(0, p.length - 2), truoc = p.slice(0, k).join(" ");
     return { key: p.join() + k, ask: k ? "Từ nào đứng tiếp theo?" : "Từ nào đứng đầu câu?", visual: `<span class="word">${esc(truoc)} <span class="blank"></span> …</span>`, fill: esc(p[k]), ...opt(p[k], p.slice(k + 1)), hint: "Từ đầu câu viết hoa. Từ cuối câu có dấu chấm.", done: p.join(" "), gt: () => GT.xepCau(p), text: `Xếp câu “${p.join(" ")}”` };
   } }
 };

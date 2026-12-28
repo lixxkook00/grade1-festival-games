@@ -60,7 +60,8 @@ const CHINH_TA = [
   ["con _à", "g", "gh"], ["khúc _ỗ", "g", "gh"], ["con _ấu", "g", "gh"], ["cái _ế", "gh", "g"],
   ["_i bài", "gh", "g"], ["con _ẹ", "gh", "g"], ["_ép hình", "gh", "g"], ["nhà _a", "g", "gh"],
   ["bắp _ô", "ng", "ngh"], ["đi _ủ", "ng", "ngh"], ["con _ựa", "ng", "ngh"], ["_à voi", "ng", "ngh"],
-  ["_ỉ hè", "ngh", "ng"], ["_e nhạc", "ngh", "ng"], ["củ _ệ", "ngh", "ng"], ["con _é", "ngh", "ng"]
+  ["_ỉ hè", "ngh", "ng"], ["_e nhạc", "ngh", "ng"], ["củ _ệ", "ngh", "ng"], ["con _é", "ngh", "ng"],
+  ["_ẻ ô", "k", "c"], ["_á khô", "c", "k"], ["bờ _è", "k", "c"], ["_ế gỗ", "gh", "g"], ["đồ _ỗ", "g", "gh"], ["_é nhà", "gh", "g"], ["bé _ủ", "ng", "ngh"], ["_ã ba", "ng", "ngh"], ["_e kể", "ngh", "ng"]
 ];
 
 // Dấu | ngăn các cụm từ. Mỗi câu chỉ nên có một cách sắp xếp đúng.
