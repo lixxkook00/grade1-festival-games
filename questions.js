@@ -9,7 +9,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const app = $("#app");
 
 const KEY = "rong-con-di-hoi"; // giữ tên cũ để không mất dữ liệu đã lưu trên máy
-const store = Object.assign({ lop: "", ten: [], soTo: 2, cauMoiTo: 5, che: "minh", amThanh: true, tuDoc: true, cauHoi: [], keo: 0, mu: "", nhac: true, giai: "luon", tuan: 0, baiT: 0, baiV: 0, tab: "nay" }, (() => {
+const store = Object.assign({ lop: "", ten: [], soTo: 2, cauMoiTo: 5, che: "minh", amThanh: true, tuDoc: true, cauHoi: [], keo: 0, mu: "", nhac: true, giai: "luon", tuan: 0, baiT: 0, baiV: 0, tab: "nay", chon: "T", ganday: [], sao: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
 })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* trình duyệt chặn lưu */ } };

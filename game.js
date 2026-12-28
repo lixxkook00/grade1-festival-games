@@ -83,7 +83,7 @@ const giua = el => { const r = el.getBoundingClientRect(); return [r.left + r.wi
 
 /* ---------- Biểu tượng nút ---------- */
 const sv = b => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
-const I = { ve: sv('<path d="M15 4 7 12l8 8"/>'), loa: sv('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/>'), nhac: sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/>'), tat: sv('<path d="M9 18V5l11-2v13M3 3l18 18"/>'), keo: `<svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 5 16 15 2 25ZM42 5 28 15 42 25Z" fill="#ff8fc4" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="15" r="11" fill="#e83e8c" stroke="${INK}" stroke-width="3"/><path d="M17 9q8 3 9 12" stroke="#fff" stroke-width="3" fill="none"/></svg>`, sao: c => `<svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 6 63 35 95 38 71 59 78 90 50 74 22 90 29 59 5 38 37 35Z" fill="${c}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></svg>` };
+const I = { ve: sv('<path d="M15 4 7 12l8 8"/>'), loa: sv('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/>'), nhac: sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/>'), tat: sv('<path d="M9 18V5l11-2v13M3 3l18 18"/>'), tim: sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'), keo: `<svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 5 16 15 2 25ZM42 5 28 15 42 25Z" fill="#ff8fc4" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="15" r="11" fill="#e83e8c" stroke="${INK}" stroke-width="3"/><path d="M17 9q8 3 9 12" stroke="#fff" stroke-width="3" fill="none"/></svg>`, sao: c => `<svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 6 63 35 95 38 71 59 78 90 50 74 22 90 29 59 5 38 37 35Z" fill="${c}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></svg>` };
 const MAUTO = ["#ff4b3e", "#1f94e8", "#0f9e78", "#c22c9b"];
 const DOI = ["Đội Đỏ", "Đội Xanh"];
 
@@ -106,14 +106,16 @@ let R = null, baiSan = null; // baiSan: bài đã chọn sẵn từ đường li
 function don() { if (R) { R.dead = true; R.timers.forEach(clearTimeout); R = null; } synth?.cancel(); }
 function home() {
   don(); nhac(false);
-  app.innerHTML = `${CANH.hoi()}<div class="home"><div class="top"><div><h1>Dê Con đi hội</h1><p class="sub">${baiSan ? `Bài hôm nay: ${esc(tenBai(baiSan))}` : store.lop ? `Hội làng ${esc(store.lop)}` : "Chọn một chiếc đèn để chơi"}</p></div>
-    <div class="right"><span class="keo" aria-label="${store.keo} viên kẹo">${I.keo}${store.keo}</span>${baiSan ? '<button class="btn w" id="khac">Chọn bài khác</button>' : ""}${baiSan ? "" : `<button class="btn w" id="tuan">Tuần ${tien().tuan}</button>`}<button class="btn w" id="gv">Góc giáo viên</button></div></div>
-    <div class="giua"><div class="duoi"><p class="bong">${loiChao()}</p><button class="pet" id="pet" aria-label="Tủ mũ của Dê Con">${deFull()}</button>
-      <fieldset class="mode" aria-label="Ai chơi?"><label><input type="radio" name="m" value="minh" ${store.che === "minh" ? "checked" : ""}>Một mình</label><label><input type="radio" name="m" value="lop" ${store.che === "lop" ? "checked" : ""}>Cả lớp</label></fieldset></div>
-    <div class="dens">${Object.entries(TRO).map(([k, g]) => `<button class="den" data-g="${k}" style="--c:${g.c}"><span class="than">${ICON[k]()}</span><span class="ten">${g.ten}</span></button>`).join("")}</div></div></div>`;
+  const c = baiChon();
+  app.innerHTML = `${CANH.hoi()}<div class="home"><div class="cotT"><h1>Dê Con <br>đi hội</h1><div class="duoi"><p class="bong" aria-live="polite">${loiChao()}</p><button class="pet" id="pet" aria-label="Tủ mũ của Dê Con">${deFull()}</button>
+      <fieldset class="mode" aria-label="Ai chơi?"><label><input type="radio" name="m" value="minh" ${store.che === "minh" ? "checked" : ""}>Một mình</label><label><input type="radio" name="m" value="lop" ${store.che === "lop" ? "checked" : ""}>Cả lớp</label></fieldset></div></div>
+    <div class="cotP"><div class="right"><p class="sub">${store.lop ? esc(store.lop) : "Chọn bài rồi chạm đèn"}</p><span class="keo" aria-label="${store.keo} viên kẹo">${I.keo}${store.keo}</span><button class="btn" id="ho">${xucXac(5)}Chọn trò hộ</button><button class="btn w" id="tuan">Tuần ${tien().tuan}</button><button class="btn w" id="gv">Góc giáo viên</button></div>
+    ${daiBai()}
+    <div class="dens">${Object.entries(TRO).map(([k, g]) => `<button class="den ${k === "lat" && !coLat(c) ? "khoa" : ""}" data-g="${k}" style="--c:${g.c}"><span class="than">${ICON[k]()}</span><span class="ten">${g.ten}</span></button>`).join("")}</div></div></div>`;
   $$("[name=m]").forEach(r => r.onchange = () => { store.che = r.value; save(); SFX.bam(); });
-  $$(".den").forEach(b => b.onclick = () => { SFX.trong(); baiSan && !(b.dataset.g === "lat" && !coLat(baiSan)) ? choi(b.dataset.g, baiSan) : chonBai(b.dataset.g); });
-  $("#gv").onclick = openTeacher; if ($("#tuan")) $("#tuan").onclick = () => doiTuan(home); $("#pet").onclick = tuMu; const k = $("#khac"); if (k) k.onclick = () => { baiSan = null; home(); };
+  $$(".den").forEach(b => b.onclick = () => { if (b.classList.contains("khoa")) { SFX.sai(); $(".bong").textContent = "Lật thẻ không hợp với bài này. Con chọn trò khác nhé!"; return; } SFX.trong(); choi(b.dataset.g, c); });
+  $$(".baichon[data-k]").forEach(b => b.onclick = () => { if (!b.dataset.k) return; SFX.bam(); store.chon = b.dataset.k; save(); home(); });
+  $("#timbai").onclick = chonBai; $("#ho").onclick = chonHo; $("#gv").onclick = openTeacher; $("#tuan").onclick = () => doiTuan(home); $("#pet").onclick = tuMu;
   scrollTo(0, 0);
 }
 function loiChao() {
@@ -123,24 +125,7 @@ function loiChao() {
 addEventListener("pointermove", e => { const p = $(".pet .pupils"); if (!p) return; const [x, y] = giua(p), d = Math.hypot(e.clientX - x, e.clientY - y) || 1; p.style.transform = `translate(${(e.clientX - x) / d * 7}px,${(e.clientY - y) / d * 7}px)`; });
 function phu(html) {
   const d = document.createElement("div"); d.className = "phu"; d.innerHTML = `<div class="hop" role="dialog" aria-modal="true">${html}</div>`; app.append(d);
-  const x = () => d.remove(); d.onclick = e => { if (e.target === d) x(); }; const dg = $(".dong", d); if (dg) { dg.onclick = x; dg.focus({ preventScroll: true }); } return d;
-}
-function chonBai(g) {
-  const p = tien(), nay = baiHienTai(), lat = g === "lat", ok = i => !lat || coLat(i), choiT = ["t" + p.t, idV(p.v)];
-  const nut = (i, l = "") => ok(i) ? `<button class="baisach ${l} ${nay.toan.includes(i) || nay.tv.includes(i) ? "dang" : ""}" data-b="${i}"><b>${BAI[i].so}</b><span>${BAI[i].nhanh}</span></button>` : "";
-  const nhom = (t, l, c) => { const h = l.filter(Boolean).join(""); return h ? `<h3>${t}</h3><div class="${c}">${h}</div>` : ""; }, day = (a, b, f) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i));
-  const TAB = {
-    nay: ["Tuần này", () => `<div class="tiendo"><p>${store.baiT || store.baiV ? "Lớp đang học theo bài thầy cô chọn." : `Tuần ${p.tuan} theo sách Kết nối tri thức${store.tuan ? "" : " (tính theo lịch, thầy cô chỉnh nếu lớp học nhanh hoặc chậm hơn)"}.`}</p><button class="btn w" id="doituan">Đổi tuần học</button></div>
-      ${nhom("Toán", [...nay.toan.map(i => nut(i, "to2")), `<button class="baisach to2 on" data-b="onT${p.t}"><b>★</b><span>Ôn Toán từ bài 1 đến bài ${p.t}</span></button>`], "luoiT")}
-      ${nhom("Tiếng Việt", [...nay.tv.map(i => nut(i, "to2 tv")), `<button class="baisach to2 on" data-b="onV${p.v}"><b>★</b><span>Ôn Tiếng Việt ${p.v > 83 ? "tập hai" : `từ bài 1 đến bài ${p.v}`}</span></button>`], "luoiT")}`],
-    toan: ["Toán theo sách", () => SACH_TOAN.map(([t, l]) => nhom(t, Object.keys(l).map(n => nut("t" + n, +n > p.t ? "chua" : "")), "luoiT")).join("")],
-    tv: ["Tiếng Việt theo sách", () => [["Tập một: âm và chữ", 1, 30], ["Tập một: vần", 31, 83]].map(([t, a, b]) => nhom(t, day(a, b, n => nut("v" + n, "tv " + (n > p.v ? "chua" : ""))), "luoiV")).join("") + nhom("Tập hai: theo chủ điểm", day(1, 8, n => nut("c" + n, "tv " + (83 + n > p.v ? "chua" : ""))), "luoiT")],
-    chude: ["Theo kĩ năng", () => { const ke = [...KE]; if (store.cauHoi.length) ke.unshift(["Thầy cô soạn", ["rieng"], "s4"]); return ke.map(([t, l, c]) => { const h = l.filter(ok).map(i => `<button class="bai" data-b="${i}"><b>${i === "rieng" ? "?" : BAI[i].g}</b>${tenBai(i)}</button>`).join(""); return h ? `<section class="k${c[1]}"><h3>${t}</h3><div class="bais">${h}</div></section>` : ""; }).join(""); }]
-  };
-  const d = phu(`<header><h2>${TRO[g].ten} với bài nào?</h2><button class="btn w dong">Đóng</button></header><div class="tabs" role="tablist">${Object.entries(TAB).map(([k, t]) => `<button role="tab" data-tab="${k}">${t[0]}</button>`).join("")}</div><div class="noidung" role="tabpanel"></div>`);
-  $(".hop", d).classList.add("sach");
-  const mo = k => { if (!TAB[k]) k = "nay"; store.tab = k; save(); $$("[data-tab]", d).forEach(b => b.setAttribute("aria-selected", b.dataset.tab === k)); $(".noidung", d).innerHTML = TAB[k][1](); $$("[data-b]", d).forEach(b => b.onclick = () => { SFX.trong(); choi(g, layBai(b.dataset.b) || b.dataset.b); }); const t = $("#doituan", d); if (t) t.onclick = () => { d.remove(); doiTuan(() => chonBai(g)); }; if (k === "toan" || k === "tv") $(".dang", d)?.scrollIntoView({ block: "center" }); };
-  $$("[data-tab]", d).forEach(b => b.onclick = () => { SFX.bam(); mo(b.dataset.tab); }); mo(store.tab);
+  const x = () => d.remove(); d.onkeydown = e => { if (e.key === "Escape") x(); }; d.onclick = e => { if (e.target === d) x(); }; const dg = $(".dong", d); if (dg) { dg.onclick = x; dg.focus({ preventScroll: true }); } return d;
 }
 // chọn tuần học, hoặc chọn đúng bài lớp đang học
 function doiTuan(xong) {
@@ -496,7 +481,7 @@ function ketThuc() {
   else if (g === "lat") tieu = "Lật hết thẻ rồi!";
   else if (g === "chuong") tieu = r.lop ? "Cả lớp giỏi quá!" : "Con rung được chuông rồi!";
   else tieu = ok === r.log.length ? "Đúng hết rồi!" : "Hội vui quá!";
-  if (!nhieu) { const n = g === "keoco" ? (r.thang === 0 ? 3 : r.thang < 0 ? 2 : 1) : r.sao ? r.sao : ok >= r.log.length * .9 ? 3 : ok >= r.log.length * .6 ? 2 : 1; giua2 = `<div class="saos" role="img" aria-label="${n} sao">${[1, 2, 3].map(k => I.sao(k <= n ? "#ffc933" : "#6b4a9c")).join("")}</div>`; }
+  if (!nhieu) { const n = g === "keoco" ? (r.thang === 0 ? 3 : r.thang < 0 ? 2 : 1) : r.sao ? r.sao : ok >= r.log.length * .9 ? 3 : ok >= r.log.length * .6 ? 2 : 1; if (!r.lop && BAI[bai] && n > (store.sao[bai] || 0)) { store.sao[bai] = n; save(); } giua2 = `<div class="saos" role="img" aria-label="${n} sao">${[1, 2, 3].map(k => I.sao(k <= n ? "#ffc933" : "#6b4a9c")).join("")}</div>`; }
   if (g === "keoco" && r.lop) giua2 = `<div class="bacthang">${r.dung.map((d, i) => `<div style="--c:${MAUTO[i]};height:${70 + d * 9}px">${r.tenDoi[i]}<br>${d} câu</div>`).join("")}</div>`;
   don(); nhac(false); SFX.het(); R = { timers: [], g: "ket" };
   app.innerHTML = `${CANH.hoi()}<div class="ket"><h1>${tieu}</h1>${giua2}<div class="hang"><div class="pet">${deFull()}</div>${!r.lop ? `<div><span class="keo">${I.keo}+${r.keo}</span>${moi ? `<p class="sub">Dê Con có ${moi.ten.toLowerCase()} mới!</p>` : ""}</div>` : ""}${sai.length ? `<div class="on"><h2>Nên ôn lại</h2><ul>${sai.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>

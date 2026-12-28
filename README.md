@@ -12,7 +12,10 @@ Mỗi lần kéo thả tạo một dự án mới với địa chỉ mới.
 
 ## Chơi trong lớp
 
-- Chọn **Cả lớp**, rồi chọn đèn và bài. Phần lớn trò chơi cho các tổ lần lượt trả lời.
+- Trang chủ mở sẵn bài Toán của tuần này. Chạm thẻ **Toán**, **Tiếng Việt** hoặc **Tìm bài khác** để đổi bài, rồi chạm một chiếc đèn là chơi ngay.
+- Trong **Tìm bài khác** có ô tìm kiếm: gõ số bài (`31`, `toán 5`), vần (`ươn`), từ (`con mèo`) hoặc nội dung (`đồng hồ`, `phép trừ`). Gõ không dấu cũng tìm được.
+- Bấm **Chọn trò hộ** để máy bốc một trò bất kì.
+- Chọn **Cả lớp** để chơi theo tổ. Phần lớn trò chơi cho các tổ lần lượt trả lời.
 - **Rung chuông:** cả lớp viết đáp án vào bảng con trong 20 giây. Chạm vào chuông để hiện đáp án sớm, rồi cộng điểm cho từng tổ.
 - **Thang và rắn:** trả lời đúng thì gieo xúc xắc. Đúng ngay lần đầu được gieo, phải thử lại thì đi một ô. Chọn 8 hoặc 10 câu mỗi tổ để có bàn cờ dài 30 ô.
 - **Tranh bí mật:** mỗi câu đúng được mở một ô. Cho cả lớp đoán xem tranh vẽ gì.
@@ -34,7 +37,7 @@ Bài học theo bộ **Kết nối tri thức với cuộc sống**, bộ sách 
 Trò chơi tự ước tính tuần học từ ngày khai giảng 5/9. Bấm nút **Tuần** ở trang chủ để chỉnh tuần, hoặc chọn đúng bài lớp đang học.
 Khi giao bài, link **Ôn Toán đến bài…** giữ nguyên mức học đó trên máy của học sinh.
 
-Danh sách bài, từ và đoạn đọc nằm trong `sach-data.js`. Cách tạo câu hỏi nằm trong `sach.js`.
+Danh sách bài, từ và đoạn đọc nằm trong `sach-data.js`. Cách tạo câu hỏi nằm trong `sach.js`. Thẻ bài, hình minh hoạ và ô tìm kiếm nằm trong `chonbai.js`.
 
 ## Giải thích đáp án
 

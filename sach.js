@@ -199,7 +199,8 @@ BAI.v28.lat = BAI.v29.lat = false;
 SACH_TV2.forEach((c, i) => BAI["c" + (i + 1)] = { ten: `Tiếng Việt tập hai: ${c.ten}`, nhanh: c.ten, so: i + 1, g: i + 1, lat: false, tao: () => taoTap2(i + 1) });
 // ôn tổng hợp tới bài đang học: onT17, onV80
 function layBai(id) {
-  if (Object.hasOwn(BAI, id)) return id; const m = /^on([TV])(\d{1,2})$/.exec(id); if (!m) return null; const n = +m[2];
+  if (Object.hasOwn(BAI, id)) return id; const w = /^tuan([TV])(\d{1,2})$/.exec(id); if (w) { const n = +w[2]; if (n < 1 || n > 35) return null; const l = w[1] === "T" ? TUAN_T[n].map(i => "t" + i) : tuanV(n); BAI[id] = { ten: `${w[1] === "T" ? "Toán" : "Tiếng Việt"} tuần ${n}`, tao: () => BAI[pick(l)].tao(), lat: l.some(i => BAI[i].lat) }; return id; }
+  const m = /^on([TV])(\d{1,2})$/.exec(id); if (!m) return null; const n = +m[2];
   if (m[1] === "T") { if (n < 1 || n > 41) return null; BAI[id] = { ten: `Ôn Toán đến bài ${n}`, tao: () => TOAN[Math.max(rnd(1, n), rnd(1, n))](), lat: true }; }
   else { if (n < 1 || n > 91) return null; BAI[id] = { ten: n > 83 ? `Ôn Tiếng Việt đến chủ điểm ${n - 83}` : `Ôn Tiếng Việt đến bài ${n}`, tao: () => { if (n < 3) return BAI["v" + n].tao(); if (n > 83 && Math.random() < .6) return taoTap2(rnd(1, n - 83)); const m = Math.min(n, 83); return taoTV(m, 1, m); }, lat: true }; }
   return id;
